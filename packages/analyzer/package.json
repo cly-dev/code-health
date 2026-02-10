@@ -1,0 +1,30 @@
+{
+  "name": "@code-health/analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "declaration": true,
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "code-health": "dist/index.js"
+  },
+  "description": "Internal shared code for code-health",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.29.0",
+    "@babel/traverse": "^7.29.0",
+    "@babel/types": "^7.29.0",
+    "@code-health/log": "workspace:^",
+    "fast-glob": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/babel__traverse": "^7.28.0",
+    "typescript": "^5.9.3"
+  }
+}

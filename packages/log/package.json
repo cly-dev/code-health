@@ -1,0 +1,21 @@
+{
+  "name": "@code-health/log",
+  "version": "1.0.0",
+  "private": true,
+  "declaration": true,
+  "files": [
+    "dist"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@types/winston": "^2.4.4"
+  }
+}
