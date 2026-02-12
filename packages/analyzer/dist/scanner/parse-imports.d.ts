@@ -1,3 +1,4 @@
+import { AnalyzerTypes } from "@code-health/types";
 /**
  * 从指定文件中解析所有「静态依赖声明」
  *
@@ -13,8 +14,4 @@
  * @returns 该文件中引用到的模块路径数组（原始字符串）
  */
 export declare function parseImports(file: string): string[];
-export interface ParsedImport {
-    source: string | null;
-    kind: 'static' | 'dynamic' | 'wildcard';
-}
-export declare function parseImportsV2(file: string): ParsedImport[];
+export declare function parseImportsV2(file: string): AnalyzerTypes.ParsedImport[];

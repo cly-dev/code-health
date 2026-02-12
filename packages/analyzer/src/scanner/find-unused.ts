@@ -1,4 +1,4 @@
-import { ParsedImport } from './parse-imports';
+import {AnalyzerTypes} from "@code-health/types"
 
 export function findUnusedFiles(
   entryFiles: string[],
@@ -24,7 +24,7 @@ export function findUnusedFilesV2(
   entryFiles: string[],
   graph: Map<
     string,
-    Set<{ dep: string; kind: ParsedImport['kind'] }>
+    Set<{ dep: string; kind: AnalyzerTypes.ParsedImport['kind'] }>
   >
 ): string[] {
   if(entryFiles.length===0)return[]
@@ -32,6 +32,7 @@ export function findUnusedFilesV2(
   /**
    * DFS：只展开 static / dynamic
    */
+  
   function dfs(file: string) {
     if (visited.has(file)) return
     visited.add(file)
@@ -40,16 +41,11 @@ export function findUnusedFilesV2(
     if (!deps) return
 
     for (const { dep, kind } of deps) {
-      // wildcard：不可解析，不能展开
-      if (kind === 'wildcard') {
-        // 关键：不展开，但 file 本身已经算 used
-        continue
-      }
-
-      // static / dynamic：正常展开
+      if (kind === 'wildcard') continue
       dfs(dep)
     }
   }
+
   // 1️⃣ 从入口文件开始遍历
   entryFiles.forEach(dfs)
   /**

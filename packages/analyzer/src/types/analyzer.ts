@@ -1,10 +1,3 @@
-/*
- * @Author: Carlos-Chen 2663118046@qq.com
- * @Date: 2026-02-05 11:22:51
- * @Description: 
- */
-// packages/analyzer/src/types/analyzer.ts
-
 export type Confidence = 'high' | 'medium' | 'low'
 
 export interface UsageScoreDetail {
@@ -33,10 +26,34 @@ export interface UnusedFileResult {
  * analyzer 的配置项（下一步会用到）
  */
 export interface AnalyzeOptions {
-  root: string
-  extensions?: string[]
-  entryFiles?: string[]
-  ignore?: (string | RegExp)[]
-  includeTests?: boolean
-  convention?:string[]
+  include?: string | string[]
+  exclude?: string | string[]
+  aliases?: Record<string, string>
+  convention?: string[]
+}
+
+export interface ParsedImport {
+  source: string | null
+  kind: 'static' | 'dynamic' | 'wildcard'
+}
+
+export interface DependencyEdge {
+  from: string
+  to: string | null
+  kind: ParsedImport['kind']
+  source: string | null
+}
+
+export interface DependencyNode {
+  id: string
+  path: string
+  relativePath: string
+  isEntry: boolean
+  isConventionUsed: boolean
+  importedBy: string[]
+}
+
+export interface DependencyGraphData {
+  nodes: DependencyNode[]
+  edges: DependencyEdge[]
 }

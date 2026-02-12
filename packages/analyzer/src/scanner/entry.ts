@@ -1,7 +1,6 @@
 import fs from 'fs'
 import path from 'path'
 import fastGlob from 'fast-glob'
-import { AnalyzeOptions } from '../types/analyzer'
 export type EntryKind = 'default' | 'convention' | 'user'
 export interface EntryFile {
   path: string

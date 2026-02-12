@@ -21,6 +21,7 @@
     "@babel/traverse": "^7.29.0",
     "@babel/types": "^7.29.0",
     "@code-health/log": "workspace:^",
+    "@code-health/types": "workspace:^",
     "fast-glob": "^3.3.3"
   },
   "devDependencies": {

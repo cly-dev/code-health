@@ -31,12 +31,8 @@ function findUnusedFilesV2(entryFiles, graph) {
         if (!deps)
             return;
         for (const { dep, kind } of deps) {
-            // wildcard：不可解析，不能展开
-            if (kind === 'wildcard') {
-                // 关键：不展开，但 file 本身已经算 used
+            if (kind === 'wildcard')
                 continue;
-            }
-            // static / dynamic：正常展开
             dfs(dep);
         }
     }

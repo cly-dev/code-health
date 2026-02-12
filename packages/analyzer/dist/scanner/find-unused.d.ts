@@ -1,6 +1,6 @@
-import { ParsedImport } from './parse-imports';
+import { AnalyzerTypes } from "@code-health/types";
 export declare function findUnusedFiles(entryFiles: string[], graph: Map<string, Set<string>>): string[];
 export declare function findUnusedFilesV2(entryFiles: string[], graph: Map<string, Set<{
     dep: string;
-    kind: ParsedImport['kind'];
+    kind: AnalyzerTypes.ParsedImport['kind'];
 }>>): string[];

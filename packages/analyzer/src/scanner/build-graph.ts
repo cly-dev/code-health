@@ -1,6 +1,7 @@
 
-import { parseImports, parseImportsV2, ParsedImport } from './parse-imports'
+import { parseImports, parseImportsV2 } from './parse-imports'
 import { resolveImport } from '../utils/path'
+import { ParsedImport } from '../types/analyzer'
 
 /**
  * 构建项目的文件依赖图（Dependency Graph）
@@ -70,15 +71,16 @@ export function buildDependencyGraph(files: string[], aliases?: Record<string, s
   return graph
 }
 
+type GraphSetType={ dep: string; kind: ParsedImport['kind'],source:string }
 export function buildDependencyGraphV2(files: string[], aliases?: Record<string, string>): Map<
   string,
-  Set<{ dep: string; kind: ParsedImport['kind'] }>
+  Set<GraphSetType>
 > {
   /**
    * 依赖图
    * Map<文件路径, 该文件依赖的文件集合>
    */
-  const graph = new Map<string, Set<{ dep: string, kind: ParsedImport['kind'] }>>()
+  const graph = new Map<string, Set<GraphSetType>>()
 
   // 遍历项目中所有可分析的文件
   for (const file of files) {
@@ -95,6 +97,7 @@ export function buildDependencyGraphV2(files: string[], aliases?: Record<string,
     const resolved = new Set<{
       dep: string,
       kind: ParsedImport['kind']
+      source:string
     }>()
 
     // 逐个处理 import 源
@@ -119,6 +122,7 @@ export function buildDependencyGraphV2(files: string[], aliases?: Record<string,
           resolved.add({
             dep,
             kind,
+            source,
           })
         }
       }

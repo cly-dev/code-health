@@ -1,8 +1,6 @@
+#!/usr/bin/env node
 import { runScan } from './commands/scan'
-
-
 const [, , command] = process.argv
-
 switch (command) {
   case 'scan':
     runScan()

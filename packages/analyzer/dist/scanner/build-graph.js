@@ -103,6 +103,7 @@ function buildDependencyGraphV2(files, aliases) {
                     resolved.add({
                         dep,
                         kind,
+                        source,
                     });
                 }
             }

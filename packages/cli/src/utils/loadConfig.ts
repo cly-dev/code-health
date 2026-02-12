@@ -1,18 +1,8 @@
 import path from 'path'
 import fs from 'fs'
+import {CliTypes} from "@code-health/types";
 
-interface CodeHealthConfig {
-  include?: string | string[]
-  exclude?: string | string[]
-  outDir?: string
-  reportFile?: string
-  htmlReport?: boolean
-  htmlIncludePath?: string
-  aliases?: Record<string, string>
-  convention?:string[]
-}
-
-export function loadConfig(cwd: string = process.cwd()): CodeHealthConfig {
+export function loadConfig(cwd: string = process.cwd()): CliTypes.CodeHealthConfig {
   const configPath = path.join(cwd, '.code-health.js')
   if (fs.existsSync(configPath)) {
     const config = require(configPath)

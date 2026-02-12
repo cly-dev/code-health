@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.printUnusedFilesToFile = printUnusedFilesToFile;
+exports.printDependJsonToReport = printDependJsonToReport;
 const path_1 = __importDefault(require("path"));
 const fs_1 = __importDefault(require("fs"));
 const chalk_1 = __importDefault(require("chalk"));
@@ -54,4 +55,7 @@ function printUnusedFilesToFile(results, outDir, fileName = 'unused-files.txt') 
             '    Red = safest to delete.\n';
     fs_1.default.writeFileSync(outPath, content, 'utf-8');
     return outPath;
+}
+function printDependJsonToReport(outDir, content) {
+    fs_1.default.writeFileSync(outDir, JSON.stringify(content), 'utf-8');
 }

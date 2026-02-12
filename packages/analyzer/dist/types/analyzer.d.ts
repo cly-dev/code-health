@@ -24,10 +24,30 @@ export interface UnusedFileResult {
  * analyzer 的配置项（下一步会用到）
  */
 export interface AnalyzeOptions {
-    root: string;
-    extensions?: string[];
-    entryFiles?: string[];
-    ignore?: (string | RegExp)[];
-    includeTests?: boolean;
+    include?: string | string[];
+    exclude?: string | string[];
+    aliases?: Record<string, string>;
     convention?: string[];
+}
+export interface ParsedImport {
+    source: string | null;
+    kind: 'static' | 'dynamic' | 'wildcard';
+}
+export interface DependencyEdge {
+    from: string;
+    to: string | null;
+    kind: ParsedImport['kind'];
+    source: string | null;
+}
+export interface DependencyNode {
+    id: string;
+    path: string;
+    relativePath: string;
+    isEntry: boolean;
+    isConventionUsed: boolean;
+    importedBy: string[];
+}
+export interface DependencyGraphData {
+    nodes: DependencyNode[];
+    edges: DependencyEdge[];
 }

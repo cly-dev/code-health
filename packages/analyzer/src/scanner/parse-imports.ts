@@ -3,6 +3,7 @@ import fs from 'fs'
 import { parse } from '@babel/parser'
 import traverse from '@babel/traverse'
 import * as t from '@babel/types'
+import {AnalyzerTypes} from "@code-health/types";
 /**
  * 从指定文件中解析所有「静态依赖声明」
  * 
@@ -77,12 +78,9 @@ export function parseImports(file: string): string[] {
 }
 
 
-export interface ParsedImport {
-  source: string | null
-  kind: 'static' | 'dynamic' | 'wildcard'
-}
 
-export function parseImportsV2(file: string): ParsedImport[] {
+
+export function parseImportsV2(file: string): AnalyzerTypes.ParsedImport[] {
   const code = fs.readFileSync(file, 'utf-8')
 
   const ast = parse(code, {
@@ -90,7 +88,7 @@ export function parseImportsV2(file: string): ParsedImport[] {
     plugins: ['typescript', 'jsx'],
   })
 
-  const imports: ParsedImport[] = []
+  const imports: AnalyzerTypes.ParsedImport[] = []
 
   traverse(ast, {
     /**

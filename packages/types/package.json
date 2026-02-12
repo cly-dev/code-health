@@ -1,0 +1,20 @@
+{
+  "name": "@code-health/types",
+  "version": "1.0.0",
+  "description": "",
+  "types": "dist/index.d.ts",
+  "main": "dist/index.js",
+  "declaration": true,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts"
+    }
+  },
+ 
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

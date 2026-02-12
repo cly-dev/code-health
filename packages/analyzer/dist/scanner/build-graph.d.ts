@@ -1,4 +1,4 @@
-import { ParsedImport } from './parse-imports';
+import { ParsedImport } from '../types/analyzer';
 /**
  * 构建项目的文件依赖图（Dependency Graph）
  *
@@ -17,7 +17,10 @@ import { ParsedImport } from './parse-imports';
  * - 不处理动态 import / require
  */
 export declare function buildDependencyGraph(files: string[], aliases?: Record<string, string>): Map<string, Set<string>>;
-export declare function buildDependencyGraphV2(files: string[], aliases?: Record<string, string>): Map<string, Set<{
+type GraphSetType = {
     dep: string;
     kind: ParsedImport['kind'];
-}>>;
+    source: string;
+};
+export declare function buildDependencyGraphV2(files: string[], aliases?: Record<string, string>): Map<string, Set<GraphSetType>>;
+export {};

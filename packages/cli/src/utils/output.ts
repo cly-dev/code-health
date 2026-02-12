@@ -2,6 +2,7 @@ import path from 'path'
 import fs from 'fs'
 import chalk from 'chalk'
 import { UnusedFileResult } from '@code-health/analyzer'
+import type {DependencyGraphData} from "@code-health/analyzer";
 
 function colorScore(score: number) {
   if (score <= 10) return chalk.red(score.toString())
@@ -59,4 +60,9 @@ export function printUnusedFilesToFile(
 
   fs.writeFileSync(outPath, content, 'utf-8')
   return outPath
+}
+
+
+export function printDependJsonToReport(outDir:string,content:DependencyGraphData){
+  fs.writeFileSync(outDir,JSON.stringify(content),'utf-8');
 }
